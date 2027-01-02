@@ -715,6 +715,23 @@
     refreshPreview();
   });
 
+  // ---------- Analytics (live site only) ----------
+  // Visits and download formats, never content or file names. See js/analytics.html.
+  let statsFrame;
+  if (location.hostname === "manishrajsilwal.xyz") {
+    statsFrame = document.createElement("iframe");
+    statsFrame.src = "js/analytics.html";
+    statsFrame.style.cssText = "position:fixed;width:1px;height:1px;border:0;visibility:hidden";
+    statsFrame.tabIndex = -1;
+    statsFrame.setAttribute("aria-hidden", "true");
+    document.body.append(statsFrame);
+  }
+  function countDownload(format) {
+    try {
+      statsFrame?.contentWindow.gtag("event", "qr_download", { file_extension: format });
+    } catch { /* blocked by the browser: downloads must still work */ }
+  }
+
   // ---------- Downloads (single) ----------
   function triggerDownload(blob, name) {
     const a = document.createElement("a");
@@ -731,6 +748,7 @@
   async function downloadSingle(extension) {
     const blob = await renderArtifact(extension);
     triggerDownload(blob, `${singleFileName()}.${extension}`);
+    countDownload(extension);
     showToast(`Downloaded ${singleFileName()}.${extension}`);
   }
 
@@ -1059,6 +1077,7 @@
         label.textContent = "Packaging ZIP…";
         const blob = await zip.generateAsync({ type: "blob" });
         triggerDownload(blob, "qr-codes.zip");
+        countDownload("zip");
         renderBatchPreview(); // surface per-row verification results
         const codes = `${rows.length} QR code${rows.length === 1 ? "" : "s"}`;
         const note = !reader

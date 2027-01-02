@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex" />
+  <title>Analytics</title>
+  <!-- Google Analytics runs alone in this hidden frame on purpose. The GA property detects
+       emails, phones and form fields by itself, and people type those into Tessel.
+       Don't move this tag, or Tag Manager, into index.html. -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-3GTX3DDBBX", {
+      page_title: "Tessel",
+      page_location: "https://manishrajsilwal.xyz/qr-generator/",
+      page_referrer: parent.document.referrer,
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false,
+    });
+  </script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3GTX3DDBBX"></script>
+</head>
+<!-- Tall, so GA doesn't report every visit as "scrolled to 90%" -->
+<body style="height: 1000px"></body>
+</html>
