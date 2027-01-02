@@ -8,6 +8,12 @@
        emails, phones and form fields by itself, and people type those into Tessel.
        Don't move this tag, or Tag Manager, into index.html. -->
   <script>
+    // A hidden frame never has focus, so GA would see no time spent and no active users.
+    // Report the app's focus instead.
+    document.hasFocus = () => parent.document.hasFocus();
+    for (const type of ["focus", "blur"])
+      parent.addEventListener(type, () => dispatchEvent(new Event(type)));
+
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag("js", new Date());
